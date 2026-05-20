@@ -1,0 +1,14 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: pgvector-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: second_brain
+    volumes:
+      - second_brain_pgdata:/var/lib/postgresql/data
+volumes:
+  second_brain_pgdata:
